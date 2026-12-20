@@ -1,0 +1,23 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adribai/full-stack.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/adribai/full-stack/issues"
+  },
+  "homepage": "https://github.com/adribai/full-stack#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
