@@ -19,6 +19,8 @@ import HttpError from "../utils/HttpError.js";
  * @param {import("express").NextFunction} next - Siguiente middleware.
  * @returns {Promise<void>}
  */
+
+
 export const isAuthenticated = async (req, res, next) => {
     try {
         // Obtener el token de la cookie.
