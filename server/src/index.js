@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import connection from "./config/database.js";
 import { env } from "./config/env.js";
 import { notFound, errorHandler } from "./middlewares/error.middleware.js";
+import router from "./routes/auth.routes.js";
 
 
 
@@ -29,22 +30,7 @@ app.use(cookieParser());
 
 //========== RUTAS ======================//
 
-app.get("/api/health", async (req, res) => {
-    try {
-        await connection.authenticate();
-
-        res.status(200).json({
-            status: "ok",
-            database: "Base de datos conectada con éxito"
-        });
-
-    } catch (error) {
-        res.status(503).json({
-            status: "error",
-            database: "No se ha podido conectar a la base de datos"
-        });
-    }
-});
+app.use("/api", router);
 
 //========== GESTIÓN GLOBAL DE ERRORES ==========//
 
