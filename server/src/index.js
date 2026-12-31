@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 
 import connection from "./config/database.js";
 import { env } from "./config/env.js";
+import { notFound, errorHandler } from "./middlewares/error.middleware.js";
 
 
 
@@ -44,6 +45,11 @@ app.get("/api/health", async (req, res) => {
         });
     }
 });
+
+//========== GESTIÓN GLOBAL DE ERRORES ==========//
+
+app.use(notFound);
+app.use(errorHandler);
 
 
 //========== INICIO DEL SERVIDOR ==========//
