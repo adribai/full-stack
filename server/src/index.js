@@ -1,8 +1,33 @@
 import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+
 import connection from "./config/database.js";
+import { env } from "./config/env.js";
+import { notFound, errorHandler } from "./middlewares/error.middleware.js";
+
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+
+//========== MIDDLEWARES GLOBALES ==========//
+
+// Configuración de CORS para la comunicación con el frontend.
+app.use(cors({
+    origin: env.FRONTEND_URL,
+    credentials: true
+}));
+
+// Permite recibir peticiones con datos en formato JSON.
+app.use(express.json());
+
+// Permite acceder a las cookies de las peticiones.
+app.use(cookieParser());
+
+
+//========== RUTAS ======================//
 
 app.get("/api/health", async (req, res) => {
     try {
@@ -20,6 +45,14 @@ app.get("/api/health", async (req, res) => {
         });
     }
 });
+
+//========== GESTIÓN GLOBAL DE ERRORES ==========//
+
+app.use(notFound);
+app.use(errorHandler);
+
+
+//========== INICIO DEL SERVIDOR ==========//
 
 async function startServer() {
     const maxAttempts = 5;
