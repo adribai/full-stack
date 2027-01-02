@@ -1,4 +1,4 @@
-import { DataTypes } from "sequelize";
+import { DataTypes, Sequelize } from "sequelize";
 import connection from "../config/database.js";
 
 const Collection = connection.define("Collection", {
@@ -26,12 +26,13 @@ const Collection = connection.define("Collection", {
         defaultValue: 0
     },
     last_reset_date: {
-        type: DataTypes.DATE,
+        type: DataTypes.DATEONLY,
         allowNull: false,
-        defaultValue: CURRENT_DATE
+        defaultValue: Sequelize.literal("CURRENT_DATE")
     },
     completed_at: {
-        type: timestamps
+        type: DataTypes.DATE,
+        allowNull: true
     },
     reward_earned: {
         type: DataTypes.BOOLEAN,
