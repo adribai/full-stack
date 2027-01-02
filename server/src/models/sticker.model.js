@@ -30,9 +30,12 @@ const Sticker = connection.define("Sticker", {
     rarity: {
         type: DataTypes.STRING(20),
         allowNull: false,
-        defaultValue: "common"
+        defaultValue: "common",
+        validate: {
+            isIn: [["common", "special", "exclusive"]]
+        }
     }
-     
+
 }, {
     tableName: "stickers",
     timestamps: true,
