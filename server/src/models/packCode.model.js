@@ -7,17 +7,23 @@ const PackCode = connection.define("PackCode", {
         primaryKey: true,
         autoIncrement: true
     },
+    album_id: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+
+    },
     created_by: {
         type: DataTypes.INTEGER,
         allowNull: false
     },
     redeemed_by: {
         type: DataTypes.INTEGER,
-        allowNull: false
+        allowNull: true
     },
     code: {
         type: DataTypes.STRING(20),
         allowNull: false,
+        unique: true
     },
     status: {
         type: DataTypes.STRING(20),
@@ -25,8 +31,9 @@ const PackCode = connection.define("PackCode", {
         defaultValue: "available"
     },
     redeemed_at: {
-        type: timestamps
-    }    
+        type: DataTypes.DATE,
+        allowNull: true
+    }
 }, {
     tableName: "pack_codes",
     timestamps: true,
